@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+
+PREFIX_PATH="/home/$USER/.config/starship"
+STARSHIP_CONFIG_FILE="/home/$USER/.config/starship.toml"
+
+GRUVBOX="$PREFIX_PATH/gruvbox.toml"
+SKY="$PREFIX_PATH/sky.toml"
+NERD="$PREFIX_PATH/nerdv.toml"
+PASTLE_POWERLINE="$PREFIX_PATH/pastel_powerline.toml"
+TOKYO_NIGHT="$PREFIX_PATH/tokyo_night.toml"
+CATPPUCCIN="$PREFIX_PATH/catppuccin.toml"
+PURE="$PREFIX_PATH/pure_preset.toml"
+GOLDLINE="$PREFIX_PATH/goldline.toml"
+DAEMON="$PREFIX_PATH/daemon.toml"
+
+TESTING="$PREFIX_PATH/testing.toml"
+
+help_menu() {
+    echo 'prompt-switch: prompt changer'
+    echo 'usage: prompt-switch <number>'
+    echo '1 - GruvBox'
+    echo '2 - Sky'
+    echo '3 - Nerd Symbol'
+    echo '4 - Pastel Powerline'
+    echo '5 - Tokyo Night'
+    echo '6 - Catppuccin'
+    echo '7 - Pure Prompt'
+    echo '8 - Gold Line'
+    echo '9 - Daemon [Fork: Gold Line]'
+
+    echo "99 - Testing Custom Prompt. Edit the $TESTING file"
+}
+
+prompt_handler() {
+    local prompt_category="$1"
+    if [ ! -L "$STARSHIP_CONFIG_FILE" ]; then
+        ln -s "$prompt_category" "$STARSHIP_CONFIG_FILE"
+    elif [[ "$prompt_category" == "$( readlink "$STARSHIP_CONFIG_FILE" )"  ]]; then
+        echo 'Already selected'
+    else
+        ln -sfn "$prompt_category" "$STARSHIP_CONFIG_FILE"
+    fi
+}
+
+
+choice="$1"
+
+
+if [ -z "$choice" ]; then
+    help_menu
+else
+    case "$choice" in
+
+        '?') help_menu ;;
+        '0') help_menu ;;
+
+
+        '1') prompt_handler "$GRUVBOX" ;;
+
+        '2') prompt_handler "$SKY" ;;
+
+        '3') prompt_handler "$NERD" ;;
+
+        '4') prompt_handler "$PASTLE_POWERLINE" ;;
+
+        '5') prompt_handler "$TOKYO_NIGHT" ;;
+
+        '6') prompt_handler "$CATPPUCCIN" ;;
+
+        '7') prompt_handler "$PURE" ;;
+
+        '8') prompt_handler "$GOLDLINE" ;;
+
+        '9') prompt_handler "$DAEMON" ;;
+
+        '99') prompt_handler "$TESTING" ;;
+
+        *) echo 'Invalid Option. Try prompt-switch ? for help' ;;
+    esac
+fi
+

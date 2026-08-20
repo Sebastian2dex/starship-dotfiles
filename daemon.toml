@@ -1,0 +1,185 @@
+# ~/.config/starship.toml
+# ---------------------------------------------------------------------------
+# "Daemon" — a block-powerline theme
+# Matte black base, acid green + violet accents, sharp filled segments.
+# Requires a Nerd Font (Mono variant recommended in your terminal profile).
+# ---------------------------------------------------------------------------
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+
+format = """
+[](fg:black bg:charcoal)\
+$os\
+[](fg:charcoal bg:slate)\
+$shell\
+[](fg:slate bg:green)\
+$username\
+$time\
+$cmd_duration
+[](fg:charcoal bg:charcoal)\
+$directory\
+$git_branch\
+$git_status\
+[](fg:none bg:none)
+$rust\
+$c\
+$java\
+$cpp\
+$python\
+$golang\
+$nodejs\
+$docker_context\
+$character"""
+
+
+palette = 'daemon'
+
+[palettes.daemon]
+black      = "#0b0d10"
+charcoal   = "#14171c"
+slate      = "#1f242b"
+green      = "#39ff8a"
+green_dim  = "#1f8f52"
+violet     = "#b084ff"
+red        = "#ff5f6d"
+amber      = "#ffb454"
+fg         = "#d8dee9"
+fg_dim     = "#6b7280"
+
+# --- OS block: filled square with distro icon ---
+[os]
+disabled = false
+style = "bg:charcoal fg:green"
+format = "[ $symbol ]($style)"
+
+[os.symbols]
+Pop = ""
+Linux = "󰌽"
+Arch = "󰣇"
+Ubuntu = "󰕈"
+Debian = "󰣚"
+Fedora = "󰣛"
+Windows = "󰍲"
+Macos = "󰀵"
+
+# --- Shell block ---
+[shell]
+disabled = false
+bash_indicator = "bash"
+zsh_indicator = "zsh"
+fish_indicator = "fish"
+style = "bg:slate fg:violet bold"
+format = "[ $indicator ]($style)"
+
+# --- Username block: the loud one, acid green ---
+[username]
+show_always = true
+style_user = "bg:green fg:black bold"
+style_root = "bg:red fg:black bold"
+format = "[ $user ]($style)"
+
+[hostname]
+ssh_only = false
+disabled = true
+
+# --- Directory: black block, bracketed, own line ---
+[directory]
+style = "fg:green bold"
+format = "[\\[ 󰋜 $path \\]]($style) "
+truncation_length = 3
+truncate_to_repo = true
+home_symbol = "~"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+# --- Git: inline after directory, subdued until dirty ---
+[git_branch]
+symbol = " "
+style = "fg:violet"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "fg:red bold"
+format = "[$all_status$ahead_behind]($style) "
+conflicted = "󰞇 "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇕⇡${ahead_count}⇣${behind_count} "
+untracked = "?${count} "
+stashed = "󰆧${count} "
+modified = "!${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "✘${count} "
+
+# --- Language runtimes: minimal, only show when relevant ---
+[rust]
+symbol = " "
+style = "fg:amber"
+format = "[$symbol$version]($style) "
+
+[c]
+symbol = " "
+style = "fg:amber"
+format = "[$symbol$version]($style) "
+
+[cpp]
+symbol = " "
+style = "fg:amber"
+format = "[$symbol$version]($style) "
+
+[python]
+symbol = " "
+style = "fg:fg_dim"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = " "
+style = "fg:fg_dim"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = " "
+style = "fg:fg_dim"
+format = "[$symbol$version]($style) "
+
+[java]
+symbol = " "
+style = "fg:fg_dim"
+format = "[$symbol$version]($style) "
+
+[kotlin]
+symbol = " "
+style = "fg:fg_dim"
+format = "[$symbol$version]($style) "
+
+
+[docker_context]
+symbol = " "
+style = "fg:violet"
+format = "[$symbol$context]($style) "
+
+# --- Cmd duration: flag slow commands like a profiler would ---
+[cmd_duration]
+min_time = 2000
+style = "fg:amber bold"
+format = "[ ⏱ $duration ]($style) "
+
+# --- Time: dim, corner-of-the-eye info ---
+[time]
+disabled = false
+time_format = "%I:%M %p"
+style = "fg:fg_dim"
+format = "[ $time ]($style)"
+
+# --- Prompt character: green when clean, red when the last command failed ---
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold violet)"

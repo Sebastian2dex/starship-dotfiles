@@ -1,0 +1,224 @@
+# ~/.config/starship.toml
+# Network-Chuck-style segmented prompt for Pop!_OS
+# Requires a Nerd Font (you already use JetBrainsMono Nerd Font)
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[](fg:#1d2230 bg:#1d2230)\
+$os\
+$shell\
+$username\
+$nodejs\
+$python\
+$cpp\
+$c\
+$java\
+$lua\
+$rust\
+$golang\
+$php\
+$lua\
+$kotlin\
+$haskell\
+$docker_context\
+$git_branch\
+$git_status\
+$time
+$directory\
+$cmd_duration
+$character"""
+
+palette = 'custom'
+
+[palettes.custom]
+bg_dark    = "#1d2230"
+bg_gold    = "#c9a86c"
+fg_light   = "#e8e8e8"
+fg_dark    = "#1d2230"
+color_fg0 = '#fbf1c7'
+color_bg1 = '#3c3836'
+color_bg3 = '#665c54'
+color_blue = '#458588'
+color_aqua = '#689d6a'
+color_green = '#98971a'
+color_orange = '#d65d0e'
+color_purple = '#b16286'
+color_red = '#cc241d'
+color_yellow = '#d79921'
+
+
+# --- Icon block (like the grid icon in your screenshot) ---
+[os]
+disabled = false
+style = "bg:bg_gold fg:#333444"
+format = "[ $symbol ]($style)"
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+Artix = "󰣇"
+EndeavourOS = ""
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+Pop = ""
+
+# --- Shell segment ("pwsh" -> here shows current shell) ---
+[shell]
+disabled = false
+bash_indicator = " "
+zsh_indicator = "zsh"
+fish_indicator = "fish"
+style = "bg:#1d2230 fg:#8fb3ff"
+format = '[ $indicator ]($style)'
+
+# --- Username segment (the orange "deb2/chuck" block) ---
+[username]
+show_always = true
+style_user = "bg:#c9a86c fg:#1d2230 bold"
+style_root = "bg:#c9a86c fg:#1d2230 bold"
+format = '[ $user ]($style)'
+
+[hostname]
+ssh_only = false
+disabled = true
+
+# --- Directory line (bracketed, house icon, own line) ---
+[directory]
+style = "fg:#c9a86c bold"
+format = "[\\[ $path \\]]($style) "
+truncation_length = 3
+truncate_to_repo = true
+home_symbol = "󰋜 ~"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = "󰉍 "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+
+
+# --- Prompt character ---
+[character]
+success_symbol = "[❯](bold #c9a86c)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+# --- Extras (off by default, uncomment what you want) ---
+[git_branch]
+symbol = " "
+style = "fg:#8fb3ff"
+format = '[   $symbol$branch ]($style)'
+
+[git_status]
+style = "fg:#ff4554"
+format = '[$all_status$ahead_behind]($style)'
+conflicted = "󰞇 "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇕⇡${ahead_count}⇣${behind_count} "
+untracked = "?${count} "
+stashed = "󰆧${count} "
+modified = "!${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "✘${count} "
+
+[cmd_duration]
+min_time = 2000
+format = " [⏱ $duration]($style)"
+style = "fg:#ffb454"
+
+[nodejs]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+
+[c]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[rust]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[lua]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[php]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[java]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[python]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:color_bg3"
+format = '[[ $symbol( $context) ](fg:#83a598 bg:color_bg3)]($style)'
+
+[conda]
+style = "bg:color_bg3"
+format = '[[ $symbol( $environment) ](fg:#83a598 bg:color_bg3)]($style)'
+
+[pixi]
+style = "bg:color_bg3"
+format = '[[ $symbol( $version)( $environment) ](fg:color_fg0 bg:color_bg3)]($style)'
+
+
+[time]
+disabled = false
+time_format = "%I:%M %p"
+style = "bg:color_bg1"
+format = '[[  $time ](fg:color_fg0 bg:color_bg1)]($style)'
+
