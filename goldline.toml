@@ -92,7 +92,7 @@ format = '[ $indicator ]($style)'
 show_always = true
 style_user = "bg:#c9a86c fg:#1d2230 bold"
 style_root = "bg:#c9a86c fg:#1d2230 bold"
-format = '[ $user ]($style)'
+format = '[ $user  ]($style)'
 
 [hostname]
 ssh_only = false
