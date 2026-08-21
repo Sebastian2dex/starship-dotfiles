@@ -1,7 +1,3 @@
-# ~/.config/starship.toml
-# Network-Chuck-style segmented prompt for Pop!_OS
-# Requires a Nerd Font (you already use JetBrainsMono Nerd Font)
-
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
@@ -18,7 +14,6 @@ $lua\
 $rust\
 $golang\
 $php\
-$lua\
 $kotlin\
 $haskell\
 $docker_context\
@@ -48,7 +43,7 @@ color_red = '#cc241d'
 color_yellow = '#d79921'
 
 
-# --- Icon block (like the grid icon in your screenshot) ---
+# --- Icon block ---
 [os]
 disabled = false
 style = "bg:bg_gold fg:#333444"
@@ -78,7 +73,7 @@ Redhat = "󱄛"
 RedHatEnterprise = "󱄛"
 Pop = ""
 
-# --- Shell segment ("pwsh" -> here shows current shell) ---
+# --- Shell segment ---
 [shell]
 disabled = false
 bash_indicator = " "
@@ -87,7 +82,7 @@ fish_indicator = "fish"
 style = "bg:#1d2230 fg:#8fb3ff"
 format = '[ $indicator ]($style)'
 
-# --- Username segment (the orange "deb2/chuck" block) ---
+# --- Username segment ---
 [username]
 show_always = true
 style_user = "bg:#c9a86c fg:#1d2230 bold"
