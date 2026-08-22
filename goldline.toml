@@ -1,7 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[](fg:#1d2230 bg:#1d2230)\
+┌─[](fg:#1d2230 bg:#1d2230)\
 $os\
 $shell\
 $username\
@@ -20,7 +20,7 @@ $docker_context\
 $git_branch\
 $git_status\
 $time
-$directory\
+└─>$directory\
 $cmd_duration
 $character"""
 
