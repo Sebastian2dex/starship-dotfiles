@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 
+# The MUST exists path for starship config to work
 PREFIX_PATH="/home/$USER/.config/starship"
+
+# The symlink to be created
 STARSHIP_CONFIG_FILE="/home/$USER/.config/starship.toml"
 
+# Custom starship files
 GRUVBOX="$PREFIX_PATH/gruvbox.toml"
 SKY="$PREFIX_PATH/sky.toml"
 NERD="$PREFIX_PATH/nerdv.toml"
@@ -12,21 +16,23 @@ CATPPUCCIN="$PREFIX_PATH/catppuccin.toml"
 PURE="$PREFIX_PATH/pure_preset.toml"
 GOLDLINE="$PREFIX_PATH/goldline.toml"
 DAEMON="$PREFIX_PATH/daemon.toml"
+MONOCHROME="$PREFIX_PATH/monochrome.toml"
 
 TESTING="$PREFIX_PATH/testing.toml"
 
 help_menu() {
     echo 'prompt-switch: prompt changer'
     echo 'usage: prompt-switch <number>'
-    echo '1 - GruvBox'
-    echo '2 - Sky'
-    echo '3 - Nerd Symbol'
-    echo '4 - Pastel Powerline'
-    echo '5 - Tokyo Night'
-    echo '6 - Catppuccin'
-    echo '7 - Pure Prompt'
-    echo '8 - Gold Line'
-    echo '9 - Daemon [Fork: Gold Line]'
+    echo '1   - GruvBox'
+    echo '2   - Sky'
+    echo '3   - Nerd Symbol'
+    echo '4   - Pastel Powerline'
+    echo '5   - Tokyo Night'
+    echo '6   - Catppuccin'
+    echo '7   - Pure Prompt'
+    echo '8   - Gold Line'
+    echo '9   - Daemon [Fork: Gold Line]'
+    echo '10  - Monochrome'
 
     echo "99 - Testing Custom Prompt. Edit the $TESTING file"
 }
@@ -72,6 +78,8 @@ else
         '8') prompt_handler "$GOLDLINE" ;;
 
         '9') prompt_handler "$DAEMON" ;;
+
+        '10') prompt_handler "$MONOCHROME" ;;
 
         '99') prompt_handler "$TESTING" ;;
 
